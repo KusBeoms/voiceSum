@@ -1,0 +1,14 @@
+{
+  "name": "gimgunro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && serve .",
+    "test": "tsc && node --test"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8",
+    "typescript": "^7.1.2"
+  }
+}

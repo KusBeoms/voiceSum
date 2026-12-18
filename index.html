@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>효과음 MIDI 플레이어</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <main>
+    <h1>효과음 MIDI 플레이어</h1>
+    <p class="intro">짧은 효과음을 악기로 삼아 MIDI를 연주합니다. 파일은 브라우저 안에서만 처리됩니다.</p>
+
+    <section class="files">
+      <label class="drop">
+        <strong>1. MIDI 파일</strong>
+        <input id="midi-file" type="file" accept=".mid,.midi,audio/midi">
+      </label>
+      <label class="drop">
+        <strong>2. 효과음 파일</strong>
+        <input id="sample-file" type="file" accept="audio/*">
+      </label>
+    </section>
+
+    <section id="trim" hidden>
+      <p>쓸 구간: 파형을 누르거나 끌어서 고르세요.</p>
+      <canvas id="wave" width="1000" height="120"></canvas>
+      <div class="trim-controls">
+        <label>시작(초) <input id="trim-start" type="number" min="0" step="0.01"></label>
+        <label>끝(초) <input id="trim-end" type="number" min="0" step="0.01"></label>
+        <button id="preview" type="button">미리듣기</button>
+        <button id="trim-auto" type="button">빈 구간 자동 제거</button>
+        <button id="trim-all" type="button">전체 사용</button>
+      </div>
+    </section>
+
+    <section class="settings">
+      <label>효과음의 원래 음
+        <select id="root"></select>
+      </label>
+      <label>음량
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+      </label>
+      <label><input id="fit" type="checkbox" checked> 음 길이에 맞춰 효과음 빠르기 조절</label>
+      <label><input id="skip-drums" type="checkbox" checked> 드럼 채널 제외</label>
+    </section>
+
+    <section class="transport">
+      <button id="play" disabled>재생</button>
+      <button id="stop" disabled>정지</button>
+      <progress id="progress" max="1" value="0"></progress>
+      <span id="time">0:00 / 0:00</span>
+    </section>
+
+    <p id="status" role="status">MIDI 파일과 효과음 파일을 넣어 주세요.</p>
+  </main>
+</body>
+</html>
